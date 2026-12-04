@@ -25,3 +25,24 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/tutorialsG1/tutorial5/node_modules/
+/tutorialsG1/tutorial5/vendor/
+# Dependencies
+/node_modules/
+/vendor/
+
+/tutorialsG1/tutorial5/node_modules/
+/tutorialsG1/tutorial5/vendor/
+
+# Laravel generated files
+/tutorialsG1/tutorial5/bootstrap/cache/*
+!/tutorialsG1/tutorial5/bootstrap/cache/.gitignore
+
+/tutorialsG1/tutorial5/storage/framework/views/*
+!/tutorialsG1/tutorial5/storage/framework/views/.gitignore
+
+# Database
+/tutorialsG1/tutorial5/database/database.sqlite
+
+# Build files
+/tutorialsG1/tutorial5/public/build/
