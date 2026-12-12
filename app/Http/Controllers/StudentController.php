@@ -8,13 +8,9 @@ class StudentController extends Controller
 {
     // Display all students
     public function index()
-    {
-        $students = Student::all();
-
-        return view('student.list', [
-            'students' => $students
-        ]);
-    }
+{
+return view("student.list");
+}
 
     // Show create form
     public function create()
@@ -65,6 +61,50 @@ return redirect()
 ->route('students.index')
 ->with('success', 'Student deleted successfully!');
 }
+
+public function data(Request $request)
+{
+    // Get the search term from the request.
+    $search = $request->input('search');
+
+    // Get the requested page.
+    $page = $request->input('page', 1);
+
+    // Set the number of students per page.
+    $perPage = 10;
+
+    // Create a Student query.
+    $query = Student::query();
+
+    // Apply the search condition if a search term exists.
+    if ($search) {
+        $query->where(function ($q) use ($search) {
+            $q->where('name', 'like', "%{$search}%")
+              ->orWhere('email', 'like', "%{$search}%")
+              ->orWhere('phone', 'like', "%{$search}%");
+        });
+    }
+
+    // Get the total number of matching students.
+    $totalStudents = $query->count();
+
+    // Apply pagination using take() and skip().
+    $students = $query
+        ->take($perPage)
+        ->skip(($page - 1) * $perPage)
+        ->get();
+
+    // Calculate the last page.
+    $lastPage = max(1, ceil($totalStudents / $perPage));
+
+    // Return the students and pagination information as JSON.
+    return response()->json([
+        'students' => $students,
+        'current_page' => (int) $page,
+        'last_page' => $lastPage,
+    ]);
+}
+
 private function rules(?Student $student = null): array
 {
 return [
