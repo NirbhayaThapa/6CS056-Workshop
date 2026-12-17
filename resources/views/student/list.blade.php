@@ -1,58 +1,87 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="max-w-7xl mx-auto p-6">
 
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+        <h1 class="text-2xl font-bold mb-6">Students</h1>
 
-    <!-- Search Input -->
-    <input
-        type="search"
-        id="student-search"
-        placeholder="Search students..."
-    >
+        @if(session('success'))
+            <div class="mb-4 p-3 bg-green-100 text-green-700 rounded-md">
+                {{ session('success') }}
+            </div>
+        @endif
 
-    <a href="{{ route('students.create') }}" class="btn">
-        Create Student
-    </a>
+        <!-- Search and Create Student -->
+        <div class="flex flex-col sm:flex-row justify-between gap-4 mb-6">
 
-    <br><br>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search students..."
+                class="w-full sm:w-80 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
 
-    <!-- Student Table -->
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Address</th>
-                <th>Date of Birth</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+            <a
+                href="{{ route('students.create') }}"
+                class="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-center"
+            >
+                Create Student
+            </a>
 
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+        </div>
 
-    <br>
+        <!-- Student Table -->
+        <div class="overflow-x-auto">
 
-    <!-- Pagination -->
-    <div id="student-pagination">
+            <table class="w-full border-collapse border border-gray-300">
 
-        <button type="button" id="student-previous" disabled>
-            Previous
-        </button>
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="border border-gray-300 px-4 py-3 text-left">ID</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Name</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Email</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Phone</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Address</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Date of Birth</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Actions</th>
+                    </tr>
+                </thead>
 
-        <span id="student-page">Page 1</span>
+                <tbody id="student-table-body" class="bg-white">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
 
-        <button type="button" id="student-next" disabled>
-            Next
-        </button>
+            </table>
+
+        </div>
+
+        <!-- Pagination -->
+        <div id="student-pagination"
+             class="flex items-center justify-center gap-4 mt-6">
+
+            <button
+                type="button"
+                id="student-previous"
+                disabled
+                class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                Previous
+            </button>
+
+            <span id="student-page" class="font-medium">
+                Page 1
+            </span>
+
+            <button
+                type="button"
+                id="student-next"
+                disabled
+                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                Next
+            </button>
+
+        </div>
 
     </div>
 
@@ -93,7 +122,7 @@
                     currentPage = data.current_page;
                     lastPage = data.last_page;
 
-                    pageDisplay.textContent = `Page ${currentPage}`;
+                    pageDisplay.textContent = `Page ${currentPage} of ${lastPage}`;
 
                     previousButton.disabled = currentPage <= 1;
                     nextButton.disabled = currentPage >= lastPage;
@@ -107,6 +136,8 @@
                         cell.colSpan = 7;
                         cell.textContent = 'No students found.';
 
+                        cell.className = 'border border-gray-300 px-4 py-6 text-center text-gray-500';
+
                         row.appendChild(cell);
                         tableBody.appendChild(row);
 
@@ -117,6 +148,8 @@
                     data.students.forEach(student => {
 
                         const row = document.createElement('tr');
+
+                        row.className = 'hover:bg-gray-50';
 
                         // Student details
                         const values = [
@@ -136,6 +169,8 @@
 
                             cell.textContent = value ?? '';
 
+                            cell.className = 'border border-gray-300 px-4 py-3';
+
                             row.appendChild(cell);
 
                         });
@@ -143,25 +178,32 @@
                         // Actions column
                         const actionCell = document.createElement('td');
 
+                        actionCell.className = 'border border-gray-300 px-4 py-3 whitespace-nowrap';
+
+                        // View link
+                        const viewLink = document.createElement('a');
+
+                        viewLink.href = `{{ url('/students') }}/${student.id}`;
+                        viewLink.textContent = 'View';
+                        viewLink.className = 'text-blue-600 hover:underline mr-3';
+
+                        actionCell.appendChild(viewLink);
+
                         // Edit link
                         const editLink = document.createElement('a');
 
                         editLink.href = `{{ url('/students') }}/${student.id}/edit`;
                         editLink.textContent = 'Edit';
+                        editLink.className = 'text-green-600 hover:underline mr-3';
 
                         actionCell.appendChild(editLink);
-
-                        // Space between Edit and Delete
-                        actionCell.appendChild(
-                            document.createTextNode(' | ')
-                        );
 
                         // Delete form
                         const deleteForm = document.createElement('form');
 
                         deleteForm.method = 'POST';
                         deleteForm.action = `{{ url('/students') }}/${student.id}`;
-                        deleteForm.style.display = 'inline';
+                        deleteForm.className = 'inline';
 
                         // CSRF token
                         const csrfInput = document.createElement('input');
@@ -186,6 +228,8 @@
 
                         deleteButton.type = 'submit';
                         deleteButton.textContent = 'Delete';
+
+                        deleteButton.className = 'text-red-600 hover:underline cursor-pointer';
 
                         deleteButton.addEventListener('click', function(event) {
 
@@ -217,6 +261,8 @@
 
                     cell.colSpan = 7;
                     cell.textContent = 'Unable to load students. Please try again.';
+
+                    cell.className = 'border border-gray-300 px-4 py-6 text-center text-red-600';
 
                     row.appendChild(cell);
                     tableBody.appendChild(row);

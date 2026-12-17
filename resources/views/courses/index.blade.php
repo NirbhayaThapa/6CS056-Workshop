@@ -1,60 +1,92 @@
+
 <x-layouts.app title="Courses">
 
-    <h1>Courses</h1>
+    <div class="max-w-7xl mx-auto p-6">
 
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+        <h1 class="text-2xl font-bold mb-6">Courses</h1>
 
-    <!-- Search Input -->
-    <input
-        type="search"
-        id="course-search"
-        placeholder="Search courses..."
-    >
+        @if(session('success'))
+            <div class="mb-4 p-3 bg-green-100 text-green-700 rounded-md">
+                {{ session('success') }}
+            </div>
+        @endif
 
-    <a href="{{ route('courses.create') }}">
-        Create Course
-    </a>
+        <!-- Search and Create Course -->
+        <div class="flex flex-col sm:flex-row justify-between gap-4 mb-6">
 
-    <br><br>
+            <input
+                type="search"
+                id="course-search"
+                placeholder="Search courses..."
+                class="w-full sm:w-80 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
 
-    <!-- Courses Table -->
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+            <a
+                href="{{ route('courses.create') }}"
+                class="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-center"
+            >
+                Create Course
+            </a>
 
-        <tbody id="course-table-body">
-            {{-- Courses will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+        </div>
 
-    <br>
+        <!-- Courses Table -->
+        <div class="overflow-x-auto">
 
-    <!-- Pagination -->
-    <div id="course-pagination">
+            <table class="w-full border-collapse border border-gray-300">
 
-        <button id="previous-page" disabled>
-            Previous
-        </button>
+                <thead class="bg-gray-100">
 
-        <span id="page-info">
-            Page 1
-        </span>
+                    <tr>
+                        <th class="border border-gray-300 px-4 py-3 text-left">ID</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Name</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Description</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Duration</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Fee</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Difficulty</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Status</th>
+                        <th class="border border-gray-300 px-4 py-3 text-left">Actions</th>
+                    </tr>
 
-        <button id="next-page" disabled>
-            Next
-        </button>
+                </thead>
+
+                <tbody id="course-table-body" class="bg-white">
+
+                    {{-- Courses will be loaded using Fetch API --}}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Pagination -->
+        <div id="course-pagination"
+             class="flex items-center justify-center gap-4 mt-6">
+
+            <button
+                type="button"
+                id="previous-page"
+                disabled
+                class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                Previous
+            </button>
+
+            <span id="page-info" class="font-medium">
+                Page 1
+            </span>
+
+            <button
+                type="button"
+                id="next-page"
+                disabled
+                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                Next
+            </button>
+
+        </div>
 
     </div>
 
@@ -113,7 +145,9 @@
 
                         tableBody.innerHTML = `
                             <tr>
-                                <td colspan="8">No courses found.</td>
+                                <td colspan="8" class="border border-gray-300 px-4 py-6 text-center text-gray-500">
+                                    No courses found.
+                                </td>
                             </tr>
                         `;
 
@@ -123,48 +157,72 @@
                         data.courses.forEach(course => {
 
                             const row = `
-                                <tr>
-                                    <td>${escapeHtml(course.id)}</td>
+                                <tr class="hover:bg-gray-50">
 
-                                    <td>${escapeHtml(course.name)}</td>
+                                    <td class="border border-gray-300 px-4 py-3">
+                                        ${escapeHtml(course.id)}
+                                    </td>
 
-                                    <td>${escapeHtml(course.description)}</td>
+                                    <td class="border border-gray-300 px-4 py-3">
+                                        ${escapeHtml(course.name)}
+                                    </td>
 
-                                    <td>${escapeHtml(course.duration)}</td>
+                                    <td class="border border-gray-300 px-4 py-3">
+                                        ${escapeHtml(course.description)}
+                                    </td>
 
-                                    <td>${escapeHtml(course.fee)}</td>
+                                    <td class="border border-gray-300 px-4 py-3">
+                                        ${escapeHtml(course.duration)}
+                                    </td>
 
-                                    <td>${escapeHtml(course.difficulty)}</td>
+                                    <td class="border border-gray-300 px-4 py-3">
+                                        ${escapeHtml(course.fee)}
+                                    </td>
 
-                                    <td>
+                                    <td class="border border-gray-300 px-4 py-3">
+                                        ${escapeHtml(course.difficulty)}
+                                    </td>
+
+                                    <td class="border border-gray-300 px-4 py-3">
                                         ${course.is_active ? 'Active' : 'Inactive'}
                                     </td>
 
-                                    <td>
-                                        <a href="/courses/${course.id}">
+                                    <td class="border border-gray-300 px-4 py-3 whitespace-nowrap">
+
+                                        <a
+                                            href="/courses/${course.id}"
+                                            class="text-blue-600 hover:underline mr-2"
+                                        >
                                             View
                                         </a>
 
-                                        <a href="/courses/${course.id}/edit">
+                                        <a
+                                            href="/courses/${course.id}/edit"
+                                            class="text-green-600 hover:underline mr-2"
+                                        >
                                             Edit
                                         </a>
 
                                         <form
                                             action="/courses/${course.id}"
                                             method="POST"
-                                            style="display:inline;"
+                                            class="inline"
                                         >
                                             @csrf
                                             @method('DELETE')
 
                                             <button
                                                 type="submit"
+                                                class="text-red-600 hover:underline cursor-pointer"
                                                 onclick="return confirm('Are you sure you want to delete this course?')"
                                             >
                                                 Delete
                                             </button>
+
                                         </form>
+
                                     </td>
+
                                 </tr>
                             `;
 
@@ -193,7 +251,9 @@
 
                     tableBody.innerHTML = `
                         <tr>
-                            <td colspan="8">Error loading courses.</td>
+                            <td colspan="8" class="border border-gray-300 px-4 py-6 text-center text-red-600">
+                                Error loading courses.
+                            </td>
                         </tr>
                     `;
 
@@ -204,10 +264,8 @@
         // Search courses with debounce
         searchInput.addEventListener('input', function() {
 
-            // Clear previous timeout
             clearTimeout(searchTimeout);
 
-            // Wait 500ms before searching
             searchTimeout = setTimeout(function() {
 
                 loadCourses(1);
