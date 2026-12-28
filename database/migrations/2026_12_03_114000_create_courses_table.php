@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -7,32 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    
-public function up(): void
-{
-    Schema::table('courses', function (Blueprint $table) {
-        $table->string('name');
-        $table->text('description')->nullable();
-        $table->unsignedInteger('duration');
-        $table->decimal('fee', 10, 2);
-        $table->string('difficulty');
-        $table->boolean('is_active')->default(true);
-    });
-}
+    public function up(): void
+    {
+        Schema::create('courses', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->unsignedInteger('duration');
+            $table->decimal('fee', 10, 2);
+            $table->string('difficulty');
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+    }
 
-public function down(): void
-{
-    Schema::table('courses', function (Blueprint $table) {
-        $table->dropColumn([
-            'name',
-            'description',
-            'duration',
-            'fee',
-            'difficulty',
-            'is_active',
-        ]);
-    });
-}
+    public function down(): void
+    {
+        Schema::dropIfExists('courses');
+    }
 };
-
- 
