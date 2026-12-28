@@ -97,7 +97,7 @@ class CourseController extends Controller
     {
         Gate::authorize('manage-course', $course);
 
-        return view('courses.show', compact('course'));
+        return view('courses.detail', compact('course'));
     }
 
     // Show edit form

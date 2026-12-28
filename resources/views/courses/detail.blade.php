@@ -1,111 +1,77 @@
-
 <x-layouts.app title="Course Details">
 
-    <div class="max-w-4xl mx-auto p-6">
+    <div class="max-w-3xl mx-auto p-6">
 
-        <!-- Page Heading -->
-        <h1 class="text-2xl font-bold text-gray-900 mb-6">
-            Course Details
-        </h1>
+        <div class="bg-white shadow-md rounded-lg p-6 border border-gray-200">
 
-        <!-- Course Details Card -->
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+            {{-- Page Heading --}}
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">
+                Course Details
+            </h1>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {{-- Course Information --}}
+            <div class="space-y-4 text-gray-700">
 
-                <!-- ID -->
-                <div>
-                    <p class="text-sm font-medium text-gray-500 mb-1">
-                        ID
-                    </p>
-                    <p class="text-lg font-semibold text-gray-900">
-                        {{ $course->id }}
-                    </p>
-                </div>
+                <p>
+                    <strong>ID:</strong>
+                    {{ $course->id }}
+                </p>
 
-                <!-- Name -->
-                <div>
-                    <p class="text-sm font-medium text-gray-500 mb-1">
-                        Name
-                    </p>
-                    <p class="text-lg font-semibold text-gray-900">
-                        {{ $course->name }}
-                    </p>
-                </div>
+                <p>
+                    <strong>Name:</strong>
+                    {{ $course->name }}
+                </p>
 
-                <!-- Description -->
-                <div class="md:col-span-2">
-                    <p class="text-sm font-medium text-gray-500 mb-1">
-                        Description
-                    </p>
-                    <p class="text-gray-900">
-                        {{ $course->description }}
-                    </p>
-                </div>
+                <p>
+                    <strong>Description:</strong>
+                    {{ $course->description }}
+                </p>
 
-                <!-- Duration -->
-                <div>
-                    <p class="text-sm font-medium text-gray-500 mb-1">
-                        Duration
-                    </p>
-                    <p class="text-lg font-semibold text-gray-900">
-                        {{ $course->duration }} weeks
-                    </p>
-                </div>
+                <p>
+                    <strong>Duration:</strong>
+                    {{ $course->duration }} weeks
+                </p>
 
-                <!-- Fee -->
-                <div>
-                    <p class="text-sm font-medium text-gray-500 mb-1">
-                        Fee
-                    </p>
-                    <p class="text-lg font-semibold text-gray-900">
-                        {{ number_format($course->fee, 2) }}
-                    </p>
-                </div>
+                <p>
+                    <strong>Fee:</strong>
+                    {{ number_format($course->fee, 2) }}
+                </p>
 
-                <!-- Difficulty -->
-                <div>
-                    <p class="text-sm font-medium text-gray-500 mb-1">
-                        Difficulty
-                    </p>
-                    <p class="text-lg font-semibold text-gray-900">
-                        {{ $course->difficulty }}
-                    </p>
-                </div>
+                <p>
+                    <strong>Difficulty:</strong>
+                    {{ $course->difficulty }}
+                </p>
 
-                <!-- Active Status -->
-                <div>
-                    <p class="text-sm font-medium text-gray-500 mb-1">
-                        Active
-                    </p>
+                <p>
+                    <strong>Status:</strong>
 
                     @if($course->is_active)
-                        <span class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                        <span class="text-green-600 font-semibold">
                             Active
                         </span>
                     @else
-                        <span class="inline-block px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">
+                        <span class="text-red-600 font-semibold">
                             Inactive
                         </span>
                     @endif
 
-                </div>
+                </p>
 
             </div>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-gray-200">
+            {{-- Action Buttons --}}
+            <div class="flex flex-wrap items-center gap-3 mt-8">
 
                 <a
                     href="{{ route('courses.edit', $course) }}"
-                    class="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
                 >
                     Edit Course
                 </a>
 
                 <a
                     href="{{ route('courses.index') }}"
-                    class="inline-block px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600"
+                    class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition"
                 >
                     Back to Courses
                 </a>

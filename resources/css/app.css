@@ -1,4 +1,37 @@
+
 @import "tailwindcss";
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Form group */
+.form-group {
+    @apply mb-4;
+}
+
+/* Form labels */
+.form-label {
+    @apply block text-sm font-semibold text-gray-700 mb-2;
+}
+
+/* Text inputs, textareas and select boxes */
+.form-control {
+    @apply block w-full px-3 py-2 border border-gray-300 rounded-md
+           bg-white text-gray-900 shadow-sm
+           focus:outline-none focus:ring-2 focus:ring-blue-500
+           focus:border-blue-500;
+}
+
+/* Validation errors */
+.error {
+    @apply mt-1 text-sm text-red-600;
+}
+
+/* Checkbox */
+.form-group.checkbox {
+    @apply flex items-center gap-2;
+}
+
+.form-group.checkbox label {
+    @apply text-sm font-medium text-gray-700;
+}
